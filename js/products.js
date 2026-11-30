@@ -75,7 +75,7 @@ const line = (gender, type, design, price, colours) => {
 };
 
 // Stripes (logo 04) products were taken off the site on 2026-11-30;
-// their photos stay in assets/products/ and the design stays defined above.
+// their WebPs were deleted (full-size originals remain in assets/new_originals/); the design stays defined above.
 // Prices follow the agreed range (tees €30, hoodies €75…); new garment types are placeholders.
 const PRODUCTS = [
   // Men
