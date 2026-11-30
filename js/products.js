@@ -74,13 +74,14 @@ const line = (gender, type, design, price, colours) => {
   };
 };
 
+// Stripes (logo 04) products were taken off the site on 2026-11-30;
+// their photos stay in assets/products/ and the design stays defined above.
 // Prices follow the agreed range (tees €30, hoodies €75…); new garment types are placeholders.
 const PRODUCTS = [
   // Men
   line("men", "tee",         "wordmark", 30, "black olive grey blue"),
   line("men", "tee",         "peak",     30, "olive black red grey"),
   line("men", "tee",         "monogram", 30, "black blue green olive"),
-  line("men", "tee",         "stripes",  30, "grey black red olive"),
   line("men", "tee",         "orbit",    30, "blue black olive grey"),
   line("men", "tank",        "wordmark", 25, "black olive grey red"),
   line("men", "tank",        "peak",     25, "olive black blue green"),
@@ -89,9 +90,7 @@ const PRODUCTS = [
   line("men", "hoodie",      "wordmark", 70, "black olive grey blue"),
   line("men", "hoodie",      "peak",     70, "olive black grey red"),
   line("men", "quarterzip",  "orbit",    55, "black olive blue grey"),
-  line("men", "jacket",      "stripes",  75, "black grey olive red"),
   line("men", "joggers",     "wordmark", 55, "black olive grey blue"),
-  line("men", "joggers",     "stripes",  55, "grey black olive red"),
   line("men", "shorts",      "peak",     35, "black olive grey blue"),
 
   // Women
@@ -101,13 +100,10 @@ const PRODUCTS = [
   line("women", "tank",          "monogram", 25, "black olive grey green"),
   line("women", "bra",           "orbit",    30, "black olive green blue"),
   line("women", "bra",           "peak",     30, "olive black grey red"),
-  line("women", "longsleeve",    "stripes",  35, "black grey olive blue"),
   line("women", "hoodie",        "wordmark", 70, "black olive grey blue"),
   line("women", "croppedhoodie", "orbit",    60, "olive black grey red"),
-  line("women", "jacket",        "stripes",  75, "black olive blue grey"),
   line("women", "leggings",      "peak",     50, "black olive grey blue"),
   line("women", "leggings",      "orbit",    50, "blue black olive grey"),
-  line("women", "leggings",      "stripes",  50, "grey black olive red"),
   line("women", "shorts",        "wordmark", 40, "black olive grey blue"),
   line("women", "bikershorts",   "monogram", 35, "black olive green blue"),
   line("women", "joggers",       "peak",     55, "olive black grey blue"),
@@ -372,7 +368,7 @@ document.querySelectorAll(".carousel[data-gender]").forEach((carousel) =>
 const SPORT_SHOWCASE = {
   gym:      ["peak-tee-men", "wordmark-hoodie-men", "orbit-bra-women"],
   crossfit: ["monogram-compression-men", "peak-leggings-women", "monogram-bikershorts-women"],
-  running:  ["stripes-joggers-men", "orbit-quarterzip-men", "orbit-leggings-women"],
+  running:  ["wordmark-joggers-men", "orbit-quarterzip-men", "orbit-leggings-women"],
 };
 const SHOWCASE_EVERY = 3000;
 
