@@ -10,14 +10,14 @@
 // Card text (gender, colour, type names, descriptions) is translated in js/i18n.js.
 
 // The slogan shown under each design's name on the product page (kept in English, like
-// "Built to move"). Monogram, Stripes and Orbit have no slogan on the brand sheet yet:
-// "Built to move" is a placeholder until the PM picks theirs.
+// "Built to move"). Wordmark and Peak come from the brand sheet; Monogram and Orbit were
+// written 2026-12-14 in the same two-word style (Orbit's star and swoosh = reaching higher).
 const DESIGNS = {
   wordmark: "Sportswear",
   peak:     "Beyond Limits",
-  monogram: "Built to move",
-  stripes:  "Built to move",
-  orbit:    "Built to move",
+  monogram: "Stay Driven",
+  stripes:  "Built to move",   // not on the site at the moment
+  orbit:    "Reach Higher",
 };
 
 // Swatch look for every colour (the brand palette: Carbon Black, Foundation Olive,
@@ -76,7 +76,9 @@ const line = (gender, type, design, price, colours) => {
 
 // Stripes (logo 04) products were taken off the site on 2026-11-30;
 // their WebPs were deleted (full-size originals remain in assets/new_originals/); the design stays defined above.
-// Prices follow the agreed range (tees €30, hoodies €75…); new garment types are placeholders.
+// Prices researched 2026-12-14: just under comparable gym brands (Gymshark EU: joggers €50,
+// bra €38, hoodie €60), and about 3–4× a typical small-batch production cost, so there is room
+// for a supplier quote, shipping and discounts.
 const PRODUCTS = [
   // Men
   line("men", "tee",         "wordmark", 30, "black olive grey blue"),
@@ -85,28 +87,28 @@ const PRODUCTS = [
   line("men", "tee",         "orbit",    30, "blue black olive grey"),
   line("men", "tank",        "wordmark", 25, "black olive grey red"),
   line("men", "tank",        "peak",     25, "olive black blue green"),
-  line("men", "compression", "monogram", 35, "black green blue grey"),
-  line("men", "longsleeve",  "monogram", 35, "black olive blue grey"),
-  line("men", "hoodie",      "wordmark", 70, "black olive grey blue"),
-  line("men", "hoodie",      "peak",     70, "olive black grey red"),
+  line("men", "compression", "monogram", 38, "black green blue grey"),
+  line("men", "longsleeve",  "monogram", 38, "black olive blue grey"),
+  line("men", "hoodie",      "wordmark", 60, "black olive grey blue"),
+  line("men", "hoodie",      "peak",     60, "olive black grey red"),
   line("men", "quarterzip",  "orbit",    55, "black olive blue grey"),
-  line("men", "joggers",     "wordmark", 55, "black olive grey blue"),
+  line("men", "joggers",     "wordmark", 50, "black olive grey blue"),
   line("men", "shorts",      "peak",     35, "black olive grey blue"),
 
   // Women
   line("women", "tee",           "wordmark", 30, "black olive grey blue"),
-  line("women", "croptop",       "peak",     25, "olive black red green"),
+  line("women", "croptop",       "peak",     28, "olive black red green"),
   line("women", "tank",          "wordmark", 25, "grey black olive red"),
   line("women", "tank",          "monogram", 25, "black olive grey green"),
-  line("women", "bra",           "orbit",    30, "black olive green blue"),
-  line("women", "bra",           "peak",     30, "olive black grey red"),
-  line("women", "hoodie",        "wordmark", 70, "black olive grey blue"),
-  line("women", "croppedhoodie", "orbit",    60, "olive black grey red"),
+  line("women", "bra",           "orbit",    35, "black olive green blue"),
+  line("women", "bra",           "peak",     35, "olive black grey red"),
+  line("women", "hoodie",        "wordmark", 60, "black olive grey blue"),
+  line("women", "croppedhoodie", "orbit",    55, "olive black grey red"),
   line("women", "leggings",      "peak",     50, "black olive grey blue"),
   line("women", "leggings",      "orbit",    50, "blue black olive grey"),
   line("women", "shorts",        "wordmark", 40, "black olive grey blue"),
   line("women", "bikershorts",   "monogram", 35, "black olive green blue"),
-  line("women", "joggers",       "peak",     55, "olive black grey blue"),
+  line("women", "joggers",       "peak",     50, "olive black grey blue"),
 ];
 
 // Sports each garment type is made for (a product can have several). Order = filter order.
@@ -181,15 +183,23 @@ function productMedia(p) {
 }
 
 // ---------- Sizes ----------
-// Placeholder size charts until the real ones arrive. Every product has the same six sizes;
-// the scale dropdown only changes how they're labelled. The cart always stores the letter
-// size ("M"), so changing the scale never changes what was picked.
+// Size charts (researched 2026-12-14 from common EU sportswear charts; adjust once the
+// supplier's pattern sizes are known). Every product has the same six sizes; the scale
+// dropdown only changes how they're labelled. The cart always stores the letter size ("M"),
+// so changing the scale never changes what was picked.
 const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
 const SIZE_SCALES = {   // one label per entry in SIZES, men's and women's charts differ
   int: { men: SIZES, women: SIZES },
-  eu:  { men: ["44", "46", "48", "50", "52", "54"], women: ["34", "36", "38", "40", "42", "44"] },
-  us:  { men: ["34", "36", "38", "40", "42", "44"], women: ["2", "4", "6", "8", "10", "12"] },
-  uk:  { men: ["34", "36", "38", "40", "42", "44"], women: ["6", "8", "10", "12", "14", "16"] },
+  // Men: EU = chest in inches + 10; US/UK = chest in inches (athletic fit, M ≈ 104 cm chest)
+  eu:  { men: ["46", "48", "50", "52", "54", "56"], women: ["34", "36", "38", "40", "42", "44"] },
+  us:  { men: ["36", "38", "40", "42", "44", "46"], women: ["2", "4", "6", "8", "10", "12"] },
+  uk:  { men: ["36", "38", "40", "42", "44", "46"], women: ["6", "8", "10", "12", "14", "16"] },
+};
+// Body measurements in cm for the size guide on the product page, one per entry in SIZES.
+// Men's from a typical athletic-fit chart; women's waist/hips from Gymshark's published chart.
+const SIZE_GUIDE = {
+  men:   { chest: [94, 99, 104, 109, 114, 119], waist: [75, 80, 85, 90, 95, 100], hips: [93, 98, 103, 108, 113, 118] },
+  women: { bust:  [82, 87, 92, 97, 102, 107],   waist: [66, 71, 76, 81, 86, 91],  hips: [95, 100, 105, 110, 115, 120] },
 };
 const SCALE_KEY = "saura-size-scale";   // the visitor's chosen scale is remembered between pages
 const savedScale = () => { try { return localStorage.getItem(SCALE_KEY); } catch (e) { return null; } };
@@ -487,10 +497,12 @@ function initProductPage(root) {
   let size = product ? savedSize(product) : null;   // last size picked for this kind of garment, if any
   let scale = currentScale();
   let note = "";   // message under the buttons: "Added to cart" / "Checkout coming soon"
-  let view = "front";   // which photo is shown: "front" or "back"
-  // The photo for the current colour and view, and its alt text
-  const photoFor = () => (view === "back" && backFor(product, colour)) || imageFor(product, colour);
-  const photoAlt = () => `${displayName(product)} — ${t(`colour.${colour}`)}${view === "back" ? ` (${t("pd.backView")})` : ""}`;
+  // The photos for the current colour: the front, then the back as a 2nd photo (if there is one)
+  const photosFor = () => [
+    { view: "front", src: imageFor(product, colour) },
+    { view: "back", src: backFor(product, colour) },
+  ].filter((ph) => ph.src);
+  const photoAlt = (view) => `${displayName(product)} — ${t(`colour.${colour}`)}${view === "back" ? ` (${t("pd.backView")})` : ""}`;
 
   const notFound = () => `
     <div class="pd-missing">
@@ -508,6 +520,17 @@ function initProductPage(root) {
           <button type="button" class="swatch swatch--size" role="radio" data-size="${key}"
             aria-checked="${key === size}" aria-label="${sizeLabel(key, product.gender, scale)}">${SIZE_SCALES[scale][product.gender][i]}</button>`).join("");
   const sizeName = () => size ? sizeLabel(size, product.gender, scale) : t("pd.sizeNone");
+
+  // Size guide: one row per size, labelled in the chosen scale, with body measurements in cm
+  const sizeGuide = () => {
+    const guide = SIZE_GUIDE[product.gender];
+    const cols = Object.keys(guide);
+    return `
+            <table class="pd-guide-table">
+              <thead><tr><th>${t("pd.size")}</th>${cols.map((c) => `<th>${t(`pd.measure.${c}`)}</th>`).join("")}</tr></thead>
+              <tbody>${SIZES.map((key, i) => `<tr${key === size ? ' class="is-picked"' : ""}><td>${SIZE_SCALES[scale][product.gender][i]}</td>${cols.map((c) => `<td>${guide[c][i]}</td>`).join("")}</tr>`).join("")}</tbody>
+            </table>`;
+  };
 
   const render = () => {
     if (!product) {
@@ -528,14 +551,15 @@ function initProductPage(root) {
       </nav>
 
       <div class="pd-layout">
+        <!-- Front photo, then the back as a 2nd photo: stacked on desktop (the details stay
+             in view beside them), swiped sideways on phones with two dots underneath -->
         <div class="pd-gallery">
-          <div class="pd-photo">
-            ${photoFor() ? `<img src="${photoFor()}" alt="${photoAlt()}">` : garment(p.type)}
+          <div class="pd-photos" tabindex="0" aria-label="${t("pd.view")}">
+            ${photosFor().length
+              ? photosFor().map((ph) => `<div class="pd-photo" data-view="${ph.view}"><img src="${ph.src}" alt="${photoAlt(ph.view)}"></div>`).join("")
+              : `<div class="pd-photo">${garment(p.type)}</div>`}
           </div>
-          ${backFor(p, colour) ? `
-          <div class="pd-views" role="group" aria-label="${t("pd.view")}">
-            ${["front", "back"].map((v) => `<button type="button" class="filter-btn pd-view" data-view="${v}" aria-pressed="${v === view}">${t(`pd.${v}View`)}</button>`).join("")}
-          </div>` : ""}
+          ${photosFor().length > 1 ? `<div class="pd-dots" aria-hidden="true">${photosFor().map((_, i) => `<span${i ? "" : ' class="is-active"'}></span>`).join("")}</div>` : ""}
         </div>
 
         <div class="pd-details">
@@ -553,6 +577,11 @@ function initProductPage(root) {
               </select>
             </div>
             <div class="swatches" role="radiogroup" aria-label="${t("pd.size")}">${sizeButtons()}</div>
+            <details class="pd-guide">
+              <summary>${t("pd.sizeGuide")}</summary>
+              <div class="pd-guide-body">${sizeGuide()}</div>
+              <p class="pd-guide-note">${t("pd.sizeGuideNote")}</p>
+            </details>
           </div>
 
           <div class="pd-colours">
@@ -590,17 +619,18 @@ function initProductPage(root) {
 
     if (related.length) initCarousel(root.querySelector(".pd-related .carousel"), () => related);
 
-    // Swap the photo in place (colour or Front/Back changed) without redrawing the page
-    const showPhoto = () => {
-      const img = root.querySelector(".pd-photo img");
-      img.src = photoFor();
-      img.alt = photoAlt();
-    };
-    root.querySelectorAll(".pd-view").forEach((btn) => btn.addEventListener("click", () => {
-      view = btn.dataset.view;
-      root.querySelectorAll(".pd-view").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      showPhoto();
-    }));
+    // Swap the photos in place when the colour changes, without redrawing the page
+    const showPhoto = () => photosFor().forEach((ph) => {
+      const img = root.querySelector(`.pd-photo[data-view="${ph.view}"] img`);
+      if (img) { img.src = ph.src; img.alt = photoAlt(ph.view); }
+    });
+    // Phones: light up the dot of the photo that's in view
+    const photosEl = root.querySelector(".pd-photos");
+    const dots = root.querySelectorAll(".pd-dots span");
+    photosEl.addEventListener("scroll", () => {
+      const i = Math.round(photosEl.scrollLeft / photosEl.clientWidth);
+      dots.forEach((d, n) => d.classList.toggle("is-active", n === i));
+    }, { passive: true });
 
     // Colour picker: updates the label, and the photo when the product has one per colour
     root.querySelectorAll(".swatch[data-colour]").forEach((btn) => btn.addEventListener("click", () => {
@@ -627,8 +657,10 @@ function initProductPage(root) {
       saveSize(p, size);
       root.querySelectorAll(".swatch--size").forEach((b) => b.setAttribute("aria-checked", String(b === btn)));
       sizeNameEl.textContent = sizeName();
+      guideEl.innerHTML = sizeGuide();   // highlight the picked size's row
       if (note === t("pd.sizeMissing")) showNote("");   // clear the "choose a size" reminder
     }));
+    const guideEl = root.querySelector(".pd-guide-body");
     bindSizeButtons();
 
     // Scale dropdown: relabels the squares (the picked size stays picked) and is remembered
@@ -638,6 +670,7 @@ function initProductPage(root) {
       root.querySelector(".pd-sizes .swatches").innerHTML = sizeButtons();
       bindSizeButtons();
       sizeNameEl.textContent = sizeName();
+      guideEl.innerHTML = sizeGuide();   // size column follows the chosen scale
     });
 
     // Both buttons need a size first: otherwise show a reminder and jump to the sizes
