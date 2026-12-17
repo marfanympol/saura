@@ -88,6 +88,7 @@ const ES = {
   "filter.sportLabel": "Filtrar por deporte",
   "filter.allSports": "Todos los deportes",
   "filter.typeLabel": "Tipo de producto",
+  "sport.accessories": "Accesorios",   // not a sport name, so translated (unlike Gym-wear, Crossfit, Running)
 };
 
 const UI = {
@@ -174,6 +175,8 @@ const UI = {
     "gender.unisex": "Unisex",
     "colour.black": "Negro", "colour.white": "Blanco", "colour.grey": "Gris",
     "colour.navy": "Azul marino", "colour.green": "Verde", "colour.black-premium": "Negro premium",
+    "colour.olive": "Verde oliva", "colour.blue": "Azul", "colour.red": "Rojo",
+    "colour.sand": "Arena", "colour.rose": "Rosa", "colour.ice": "Azul hielo",
     "product.colours": "{n} colores",
     "tag.new": "Nuevo",
     "catalogue.empty": "Todavía no hay productos con estos filtros.",
@@ -182,6 +185,7 @@ const UI = {
     "type.shorts": "Pantalones cortos", "type.joggers": "Joggers", "type.leggings": "Mallas", "type.bra": "Sujetadores deportivos",
     "typeOne.tee": "Camiseta", "typeOne.hoodie": "Sudadera", "typeOne.joggers": "Joggers", "typeOne.shorts": "Pantalón corto",
     "typeOne.leggings": "Mallas", "typeOne.tank": "Camiseta de tirantes",
+    "type.croptop": "Crop tops", "typeOne.croptop": "Crop top", "typeOne.bra": "Sujetador deportivo",
 
     "pd.crumb": "Productos",
     "pd.breadcrumb": "Ruta de navegación",
@@ -201,12 +205,21 @@ const UI = {
     "pd.viewAll": "Ver todo",
     "pd.relatedPrev": "Productos relacionados anteriores",
     "pd.relatedNext": "Siguientes productos relacionados",
-    "desc.tee": "Una camiseta de entrenamiento ligera en un tejido técnico transpirable. Las mangas raglán te dan libertad en cada movimiento, las costuras planas la hacen cómoda en sesiones largas y los detalles reflectantes te mantienen visible en las carreras al amanecer. Hecha para el gimnasio, pensada para todo lo que viene después.",
-    "desc.hoodie": "Una sudadera de felpa de peso medio para calentar, recuperar y todo lo que hay entre medias. Suave por dentro, resistente por fuera, con capucha ajustable, un amplio bolsillo frontal y puños acanalados que se quedan en su sitio.",
-    "desc.joggers": "Joggers entallados en un tejido elástico que se mueve contigo. Cintura elástica con cordón, bolsillos con cremallera para llevar lo esencial seguro y puños en el tobillo que caen limpios sobre las zapatillas. Del entrenamiento a los días de descanso.",
-    "desc.shorts": "Pantalón corto de entrenamiento en un tejido ligero, con un corte a medio muslo que no estorba. Cintura elástica con cordón, bolsillos con cremallera para llaves y móvil, y detalles reflectantes para las sesiones al amanecer o de noche.",
-    "desc.leggings": "Mallas de talle alto en un tejido elástico con sujeción que mantiene su forma en cada sentadilla, zancada y estiramiento. Una cintura ancha que no se mueve, paneles contorneados y detalles reflectantes para las sesiones con poca luz.",
-    "desc.tank": "Camiseta de tirantes con espalda nadadora en un tejido ligero y transpirable que aporta frescor cuando la sesión aprieta. La espalda abierta da total libertad a tus hombros, del gimnasio a la pista.",
+    "pd.view": "Fotos del producto",
+    "pd.sizeGuide": "Guía de tallas",
+    "pd.sizeGuideNote": "Medidas corporales en cm. ¿Entre dos tallas? Elige la mayor para un ajuste más holgado.",
+    "pd.measure.chest": "Pecho", "pd.measure.bust": "Busto", "pd.measure.waist": "Cintura", "pd.measure.hips": "Cadera",
+    "pd.frontView": "Delantera",
+    "pd.backView": "Espalda",
+    // Descriptions: translated from the English (2026-12-17), which only describes what the photos show
+    "desc.tee": "Camiseta de entrenamiento con manga raglán y corte atlético. Se mueve contigo en cada levantamiento y sigue impecable después.",
+    "desc.hoodie": "Sudadera holgada con capucha completa y bolsillo delantero. Para calentar, para volver a la calma y para el camino a casa.",
+    "desc.joggers": "Joggers entallados con cintura de cordón y puños en el tobillo. Libertad para moverte y una línea limpia por debajo de la rodilla.",
+    "desc.shorts": "Pantalón corto de entrenamiento por encima de la rodilla, con cintura de cordón. Nada se interpone en tus sentadillas ni en tus sprints.",
+    "desc.leggings": "Mallas largas de talle alto con una cintura ancha que no se mueve en cada sentadilla ni en cada zancada.",
+    "desc.tank": "Camiseta de tirantes de entrenamiento que deja los hombros libres. Para las sesiones que suben de temperatura.",
+    "desc.bra": "Sujetador deportivo con espalda nadadora y una banda inferior ancha para dar sujeción al entrenar y al correr.",
+    "desc.croptop": "Camiseta corta de entrenamiento pensada para combinar con mallas y pantalones cortos de talle alto.",
 
     "cart.label": "Carrito",
     "cart.open": "Abrir carrito, {n} artículos",
