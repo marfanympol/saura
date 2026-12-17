@@ -20,7 +20,10 @@ node_modules/
 vendor/
 
 # Full-size ChatGPT originals (~2 MB each); the site uses the small WebP copies in assets/products/
-assets/new_originals/
+assets/originals/
 
 # Codex instructions (private copy of the project notes, like CLAUDE.md)
 AGENTS.md
+
+# Logo preview sheet: a local tool for checking the logos, not part of the site
+assets/logo/index.html

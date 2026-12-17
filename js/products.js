@@ -41,7 +41,7 @@ const DESIGN_NAMES_EN = { ...DESIGN_NAMES };
 // 03 S Monogram, 04 Motion Stripes, 05 Orbit Peak.
 const LOGO_NUMBERS = { wordmark: "01", peak: "02", monogram: "03", stripes: "04", orbit: "05" };
 // assets/products/<gender>-<type>-<logo nn>-<colour>-<front|back>.webp,
-// e.g. men-tee-01-black-front.webp. (assets/old_products/ holds the first 18 photos, unused now.)
+// e.g. men-tee-02-black-front.webp.
 const photoPath = (gender, type, design, colour, view = "front") =>
   `assets/products/${gender}-${type}-${LOGO_NUMBERS[design]}-${colour}-${view}.webp`;
 
@@ -74,40 +74,23 @@ const line = (gender, type, design, price, colours) => {
   };
 };
 
-// Stripes (logo 04) products were taken off the site on 2026-11-30;
-// their WebPs were deleted (full-size originals remain in assets/new_originals/); the design stays defined above.
+// Only the Peak (logo 02) products are on the site since 2026-12-17; the other designs stay
+// defined above (their photos were deleted). Stripes (logo 04) was taken off on 2026-11-30;
+// its photos were deleted too.
 // Prices researched 2026-12-14: just under comparable gym brands (Gymshark EU: joggers €50,
 // bra €38, hoodie €60), and about 3–4× a typical small-batch production cost, so there is room
 // for a supplier quote, shipping and discounts.
 const PRODUCTS = [
   // Men
-  line("men", "tee",         "wordmark", 30, "black olive grey blue"),
   line("men", "tee",         "peak",     30, "olive black red grey"),
-  line("men", "tee",         "monogram", 30, "black blue green olive"),
-  line("men", "tee",         "orbit",    30, "blue black olive grey"),
-  line("men", "tank",        "wordmark", 25, "black olive grey red"),
   line("men", "tank",        "peak",     25, "olive black blue green"),
-  line("men", "compression", "monogram", 38, "black green blue grey"),
-  line("men", "longsleeve",  "monogram", 38, "black olive blue grey"),
-  line("men", "hoodie",      "wordmark", 60, "black olive grey blue"),
   line("men", "hoodie",      "peak",     60, "olive black grey red"),
-  line("men", "quarterzip",  "orbit",    55, "black olive blue grey"),
-  line("men", "joggers",     "wordmark", 50, "black olive grey blue"),
   line("men", "shorts",      "peak",     35, "black olive grey blue"),
 
   // Women
-  line("women", "tee",           "wordmark", 30, "black olive grey blue"),
   line("women", "croptop",       "peak",     28, "olive black red green"),
-  line("women", "tank",          "wordmark", 25, "grey black olive red"),
-  line("women", "tank",          "monogram", 25, "black olive grey green"),
-  line("women", "bra",           "orbit",    35, "black olive green blue"),
   line("women", "bra",           "peak",     35, "olive black grey red"),
-  line("women", "hoodie",        "wordmark", 60, "black olive grey blue"),
-  line("women", "croppedhoodie", "orbit",    55, "olive black grey red"),
   line("women", "leggings",      "peak",     50, "black olive grey blue"),
-  line("women", "leggings",      "orbit",    50, "blue black olive grey"),
-  line("women", "shorts",        "wordmark", 40, "black olive grey blue"),
-  line("women", "bikershorts",   "monogram", 35, "black olive green blue"),
   line("women", "joggers",       "peak",     50, "olive black grey blue"),
 ];
 
@@ -376,9 +359,9 @@ document.querySelectorAll(".carousel[data-gender]").forEach((carousel) =>
 // a small photo with the piece's name and price, changing every SHOWCASE_EVERY ms.
 // Pick the pieces here (product ids):
 const SPORT_SHOWCASE = {
-  gym:      ["peak-tee-men", "wordmark-hoodie-men", "orbit-bra-women"],
-  crossfit: ["monogram-compression-men", "peak-leggings-women", "monogram-bikershorts-women"],
-  running:  ["wordmark-joggers-men", "orbit-quarterzip-men", "orbit-leggings-women"],
+  gym:      ["peak-tee-men", "peak-hoodie-men", "peak-bra-women"],
+  crossfit: ["peak-croptop-women", "peak-leggings-women", "peak-shorts-men"],
+  running:  ["peak-tank-men", "peak-joggers-women", "peak-shorts-men"],
 };
 const SHOWCASE_EVERY = 3000;
 
