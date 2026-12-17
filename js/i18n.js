@@ -100,6 +100,7 @@ const UI = {
     "colour.black": "Black", "colour.white": "White", "colour.grey": "Grey",
     "colour.navy": "Navy", "colour.green": "Green", "colour.black-premium": "Premium black",
     "colour.olive": "Olive", "colour.blue": "Blue", "colour.red": "Red",
+    "colour.sand": "Sand", "colour.rose": "Rose", "colour.ice": "Ice blue",
     "product.colours": "{n} colours",
     "tag.new": "New",
     "catalogue.empty": "No products match these filters yet.",

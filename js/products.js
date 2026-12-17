@@ -21,7 +21,8 @@ const DESIGNS = {
 };
 
 // Swatch look for every colour (the brand palette: Carbon Black, Foundation Olive,
-// Technical Grey, Electric Blue, Volcanic Red, Performance Green)
+// Technical Grey, Electric Blue, Volcanic Red, Performance Green; since 2026-12-17 also the
+// light colours that carry the black Peak logo: Chalk White, Desert Sand, Dusty Rose, Ice Blue)
 const COLOURS = {
   black: "#111111",
   olive: "#4b4f2e",
@@ -29,6 +30,10 @@ const COLOURS = {
   blue:  "#1f5fd1",
   red:   "#b5261b",
   green: "#1f7a46",
+  white: "#edebe6",
+  sand:  "#c8b79a",
+  rose:  "#c99a9e",
+  ice:   "#a9c6d8",
 };
 
 // Design names as written on the products (Spanish), and in English for the English site
@@ -82,16 +87,16 @@ const line = (gender, type, design, price, colours) => {
 // for a supplier quote, shipping and discounts.
 const PRODUCTS = [
   // Men
-  line("men", "tee",         "peak",     30, "olive black red grey"),
-  line("men", "tank",        "peak",     25, "olive black blue green"),
-  line("men", "hoodie",      "peak",     60, "olive black grey red"),
-  line("men", "shorts",      "peak",     35, "black olive grey blue"),
+  line("men", "tee",         "peak",     30, "olive black red grey white sand"),
+  line("men", "tank",        "peak",     25, "olive black blue green white ice"),
+  line("men", "hoodie",      "peak",     60, "olive black grey red sand ice"),
+  line("men", "shorts",      "peak",     35, "black olive grey blue white sand"),
 
   // Women
-  line("women", "croptop",       "peak",     28, "olive black red green"),
-  line("women", "bra",           "peak",     35, "olive black grey red"),
-  line("women", "leggings",      "peak",     50, "black olive grey blue"),
-  line("women", "joggers",       "peak",     50, "olive black grey blue"),
+  line("women", "croptop",       "peak",     28, "olive black red green white rose"),
+  line("women", "bra",           "peak",     35, "olive black grey red rose ice"),
+  line("women", "leggings",      "peak",     50, "black olive grey blue rose ice"),
+  line("women", "joggers",       "peak",     50, "olive black grey blue sand rose"),
 ];
 
 // Sports each garment type is made for (a product can have several). Order = filter order.
