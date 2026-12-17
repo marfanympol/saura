@@ -217,23 +217,28 @@ const saveSize = (p, size) => {
 // The quick "add to cart" button sits outside the card's link on purpose: a button inside
 // a link is invalid HTML, and the click would also open the product page. The wrapper
 // lets the CSS place it over the photo's bottom-right corner.
+// A card can stand for one colour of a product (front-page carousels, see inColour below):
+// then it shows that colour's photos and name, opens the product page in that colour, and
+// the quick-add button adds that colour.
 function productCard(p) {
+  const href = `product.html?id=${p.id}${p.cardColour ? `&colour=${p.cardColour}` : ""}`;
+  const meta = p.cardColour || !p.variants
+    ? t(`colour.${p.colour}`)
+    : t("product.colours", { n: coloursOf(p).length });
   return `
     <div class="product-card-wrap">
-    <a class="product-card" href="product.html?id=${p.id}">
+    <a class="product-card" href="${href}">
       <div class="product-media">
         ${productMedia(p)}
         ${p.tag ? `<span class="product-tag">${t(`tag.${p.tag}`)}</span>` : ""}
       </div>
       <div class="product-info">
         <h3 class="product-name">${displayName(p)}</h3>
-        <p class="product-meta">${t(`gender.${p.gender}`)} · ${p.variants
-          ? t("product.colours", { n: coloursOf(p).length })
-          : t(`colour.${p.colour}`)}</p>
+        <p class="product-meta">${t(`gender.${p.gender}`)} · ${meta}</p>
         <p class="product-price">${formatPrice(p.price)}</p>
       </div>
     </a>
-    <button type="button" class="card-add" data-id="${p.id}" aria-expanded="false" aria-label="${t("card.add", { name: displayName(p) })}">
+    <button type="button" class="card-add" data-id="${p.id}" data-colour="${p.colour}" aria-expanded="false" aria-label="${t("card.add", { name: displayName(p) })}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 11v6M9 14h6"/></svg>
     </button>
     </div>`;
@@ -275,7 +280,7 @@ document.addEventListener("click", (e) => {
     const btn = sizeBtn.closest(".product-card-wrap").querySelector(".card-add");
     const p = findProduct(btn.dataset.id);
     saveSize(p, sizeBtn.dataset.size);
-    SauraCart.add(p.id, p.colour, sizeBtn.dataset.size);
+    SauraCart.add(p.id, btn.dataset.colour || p.colour, sizeBtn.dataset.size);
     closeCardSizes();
     SauraCart.playAnimation(btn, "is-added");
     return;
@@ -346,6 +351,14 @@ const FRONT_PAGE_ORDER = {
   women: shuffled(PRODUCTS.filter((p) => inCollection(p, "women"))),
 };
 
+// The front page shows every colour of every product as its own card (4 products × 6 colours
+// = 24 cards per carousel), each product's colours in a random order (fixed per page load), so
+// the first screen isn't all olive (most products' main colour).
+const FRONT_PAGE_COLOURS = Object.fromEntries(PRODUCTS.map((p) => [p.id, shuffled(coloursOf(p))]));
+
+// A copy of a product that stands for one of its colours (productCard reads cardColour)
+const inColour = (p, colour) => ({ ...p, colour, cardColour: colour });
+
 function frontPageItems(gender) {
   const items = [...FRONT_PAGE_ORDER[gender]];
   Object.entries(FRONT_PAGE_PICKS[gender] || {}).forEach(([slot, id]) => {
@@ -353,7 +366,24 @@ function frontPageItems(gender) {
     const from = items.findIndex((p) => p.id === id);
     if (from !== -1 && to < items.length) [items[to], items[from]] = [items[from], items[to]];
   });
-  return items;
+  // Deal the colours out in rounds: first every product in one colour, then every
+  // product in its next colour, and so on. That way the same garment never sits next to
+  // itself, and the first screen shows each product once.
+  const rounds = Math.max(...items.map((p) => FRONT_PAGE_COLOURS[p.id].length));
+  const left = Object.fromEntries(items.map((p) => [p.id, [...FRONT_PAGE_COLOURS[p.id]]]));
+  const cards = [];
+  for (let r = 0; r < rounds; r++) {
+    items.forEach((p) => {
+      const colours = left[p.id];
+      if (!colours.length) return;
+      // Take this product's next colour, unless it matches the card before it: then the
+      // next one that doesn't (two black cards side by side look like one product)
+      const previous = cards.length ? cards[cards.length - 1].colour : null;
+      const i = Math.max(0, colours.findIndex((c) => c !== previous));
+      cards.push(inColour(p, colours.splice(i, 1)[0]));
+    });
+  }
+  return cards;
 }
 
 document.querySelectorAll(".carousel[data-gender]").forEach((carousel) =>
