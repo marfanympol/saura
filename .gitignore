@@ -25,5 +25,3 @@ assets/originals/
 # Codex instructions (private copy of the project notes, like CLAUDE.md)
 AGENTS.md
 
-# Logo preview sheet: a local tool for checking the logos, not part of the site
-assets/logo/index.html

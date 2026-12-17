@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saura — Logo set</title>
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="saura-app-icon-black.svg">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 3rem 1.25rem; background: #f2f1ee; color: #111; font-family: system-ui, sans-serif; }
+    main { max-width: 1100px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+    .intro { color: #666; margin: 0 0 2.5rem; max-width: 60ch; }
+    .logo-set { background: #fff; border: 1px solid #e2e0da; border-radius: 10px; margin-bottom: 1.5rem; overflow: hidden; }
+    .logo-set header { padding: 1.25rem 1.5rem 0; }
+    .logo-set h2 { font-size: 1.05rem; margin: 0 0 0.25rem; }
+    .logo-set p { margin: 0; color: #666; font-size: 0.92rem; }
+    .swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #e2e0da; margin-top: 1.25rem; }
+    /* Each swatch = the logo on the background it is made for, with its file name underneath */
+    .swatch { display: grid; grid-template-rows: 1fr auto; }
+    .swatch .stage { display: grid; place-items: center; min-height: 240px; padding: 2.5rem; }
+    .swatch img { max-width: 100%; max-height: 160px; }
+    .light .stage { background: #fff; }
+    .dark .stage { background: #0d0d0d; }
+    .file { display: block; padding: 0.75rem 1.5rem; font: 0.8rem ui-monospace, monospace; color: #888; background: #fff; }
+    .file b { color: #111; font-weight: 600; }
+    h2.group { font-size: 1.25rem; margin: 3rem 0 0.25rem; }
+    /* App icons are square, so keep them smaller than the wide logos */
+    .icon .swatch img { max-height: 140px; }
+    /* Small-size check: every logo at label / tab-icon size in one row */
+    .small .stage { gap: 2rem; grid-auto-flow: column; min-height: 140px; }
+    @media (max-width: 640px) {
+      .swatches { grid-template-columns: 1fr; }
+      .small .stage { grid-auto-flow: row; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Saura — Logo set</h1>
+  <p class="intro">Single-colour vectors built from the confirmed SAURA letterforms. Each logo comes in a black and a white version; the name says the colour of the letters. Black goes on light backgrounds, white on dark ones.</p>
+
+  <section class="logo-set">
+    <header>
+      <h2>1. Saura (wordmark)</h2>
+      <p>The primary logo. Website header (white version), chest prints, packaging, back-of-neck prints.</p>
+    </header>
+    <div class="swatches">
+      <div class="swatch light">
+        <div class="stage"><img src="saura-wordmark-black.svg" alt="Saura wordmark, black"></div>
+        <span class="file"><b>saura-wordmark-black.svg</b></span>
+      </div>
+      <div class="swatch dark">
+        <div class="stage"><img src="saura-wordmark-white.svg" alt="Saura wordmark, white"></div>
+        <span class="file"><b>saura-wordmark-white.svg</b> · used in the site header</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="logo-set">
+    <header>
+      <h2>2. Built to move</h2>
+      <p>The tagline on its own, cut from the lockup. Sleeves, waistbands, back-of-neck prints, under a separately placed wordmark.</p>
+    </header>
+    <div class="swatches">
+      <div class="swatch light">
+        <div class="stage"><img src="saura-tagline-black.svg" alt="Built to Move, black" style="max-height: 40px"></div>
+        <span class="file"><b>saura-tagline-black.svg</b></span>
+      </div>
+      <div class="swatch dark">
+        <div class="stage"><img src="saura-tagline-white.svg" alt="Built to Move, white" style="max-height: 40px"></div>
+        <span class="file"><b>saura-tagline-white.svg</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="logo-set">
+    <header>
+      <h2>3. Lockup: Saura + Built to move</h2>
+      <p>Wordmark plus "Built to Move" in the same letter style. Website footer (white version), hang tags, bags, campaign material.</p>
+    </header>
+    <div class="swatches">
+      <div class="swatch light">
+        <div class="stage"><img src="saura-lockup-black.svg" alt="Saura, Built to Move, black"></div>
+        <span class="file"><b>saura-lockup-black.svg</b></span>
+      </div>
+      <div class="swatch dark">
+        <div class="stage"><img src="saura-lockup-white.svg" alt="Saura, Built to Move, white"></div>
+        <span class="file"><b>saura-lockup-white.svg</b> · used in the site footer</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="logo-set icon">
+    <header>
+      <h2>4. App / social icon</h2>
+      <p>The S on a rounded square. Profile pictures, browser tab icon, app icon. The black tile is the site's tab icon.</p>
+    </header>
+    <div class="swatches">
+      <div class="swatch light">
+        <div class="stage"><img src="saura-app-icon-black.svg" alt="Saura app icon, black tile"></div>
+        <span class="file"><b>saura-app-icon-black.svg</b> · site tab icon</span>
+      </div>
+      <div class="swatch dark">
+        <div class="stage"><img src="saura-app-icon-white.svg" alt="Saura app icon, white tile"></div>
+        <span class="file"><b>saura-app-icon-white.svg</b></span>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="group">Peak logo — "Beyond Limits"</h2>
+  <p class="intro">The logo printed on the Peak products. The mark is traced from the artwork; SAURA is the wordmark above (the same file, <b>saura-wordmark</b>); BEYOND LIMITS uses the same letters as "Built to move".</p>
+
+  <section class="logo-set icon">
+    <header>
+      <h2>5. Peak icon (top part)</h2>
+      <p>The peak mark on its own. Sleeves, caps, small chest prints.</p>
+    </header>
+    <div class="swatches">
+      <div class="swatch light">
+        <div class="stage"><img src="saura-peak-icon-black.svg" alt="Saura peak icon, black"></div>
+        <span class="file"><b>saura-peak-icon-black.svg</b></span>
+      </div>
+      <div class="swatch dark">
+        <div class="stage"><img src="saura-peak-icon-white.svg" alt="Saura peak icon, white"></div>
+        <span class="file"><b>saura-peak-icon-white.svg</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="logo-set">
+    <header>
+      <h2>6. Beyond limits</h2>
+      <p>The Peak slogan on its own.</p>
+    </header>
+    <div class="swatches">
+      <div class="swatch light">
+        <div class="stage"><img src="saura-beyond-limits-black.svg" alt="Beyond Limits, black" style="max-height: 40px"></div>
+        <span class="file"><b>saura-beyond-limits-black.svg</b></span>
+      </div>
+      <div class="swatch dark">
+        <div class="stage"><img src="saura-beyond-limits-white.svg" alt="Beyond Limits, white" style="max-height: 40px"></div>
+        <span class="file"><b>saura-beyond-limits-white.svg</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="logo-set">
+    <header>
+      <h2>7. Saura + Beyond limits (bottom part)</h2>
+      <p>The lettering under the peak, without the mark.</p>
+    </header>
+    <div class="swatches">
+      <div class="swatch light">
+        <div class="stage"><img src="saura-peak-text-black.svg" alt="Saura, Beyond Limits, black"></div>
+        <span class="file"><b>saura-peak-text-black.svg</b></span>
+      </div>
+      <div class="swatch dark">
+        <div class="stage"><img src="saura-peak-text-white.svg" alt="Saura, Beyond Limits, white"></div>
+        <span class="file"><b>saura-peak-text-white.svg</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="logo-set">
+    <header>
+      <h2>8. Full Peak logo</h2>
+      <p>Mark, SAURA and BEYOND LIMITS together, as printed on the Peak garments.</p>
+    </header>
+    <div class="swatches">
+      <div class="swatch light">
+        <div class="stage"><img src="saura-peak-logo-black.svg" alt="Saura peak logo, black" style="max-height: 260px"></div>
+        <span class="file"><b>saura-peak-logo-black.svg</b></span>
+      </div>
+      <div class="swatch dark">
+        <div class="stage"><img src="saura-peak-logo-white.svg" alt="Saura peak logo, white" style="max-height: 260px"></div>
+        <span class="file"><b>saura-peak-logo-white.svg</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="logo-set small">
+    <header>
+      <h2>Small-size check</h2>
+      <p>How the logos hold up at label, embroidery and tab-icon size.</p>
+    </header>
+    <div class="swatches">
+      <div class="swatch light">
+        <div class="stage">
+          <img src="saura-app-icon-black.svg" alt="" style="max-height: 32px">
+          <img src="saura-wordmark-black.svg" alt="" style="max-height: 14px">
+          <img src="saura-tagline-black.svg" alt="" style="max-height: 8px">
+          <img src="saura-lockup-black.svg" alt="" style="max-height: 36px">
+          <img src="saura-peak-icon-black.svg" alt="" style="max-height: 32px">
+          <img src="saura-peak-logo-black.svg" alt="" style="max-height: 56px">
+        </div>
+      </div>
+      <div class="swatch dark">
+        <div class="stage">
+          <img src="saura-app-icon-white.svg" alt="" style="max-height: 32px">
+          <img src="saura-wordmark-white.svg" alt="" style="max-height: 14px">
+          <img src="saura-tagline-white.svg" alt="" style="max-height: 8px">
+          <img src="saura-lockup-white.svg" alt="" style="max-height: 36px">
+          <img src="saura-peak-icon-white.svg" alt="" style="max-height: 32px">
+          <img src="saura-peak-logo-white.svg" alt="" style="max-height: 56px">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
