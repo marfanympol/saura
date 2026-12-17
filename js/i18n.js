@@ -63,8 +63,8 @@ const ES = {
 
   // Shop by sport (the sport names themselves stay in English)
   "sports.title": "Compra por deporte",
-  "sport.gym.text": "Camisetas ajustadas que evacúan el sudor y pantalones cortos elásticos que te dan libertad para levantar peso sin engancharte en las máquinas.",
-  "sport.crossfit.text": "Pantalones cortos y mallas que se estiran, transpiran y mantienen su forma en cada entrenamiento.",
+  "sport.gym.text": "Tops ajustados que evacúan el sudor y shorts elásticos que te dan libertad para levantar peso sin engancharte en las máquinas.",
+  "sport.crossfit.text": "Shorts y leggings que se estiran, transpiran y mantienen su forma en cada entrenamiento.",
   "sport.running.text": "Capas ligeras de secado rápido, con costuras planas, paneles de malla y detalles reflectantes para sumar kilómetros sin rozaduras.",
 
   // Team
@@ -88,7 +88,6 @@ const ES = {
   "filter.sportLabel": "Filtrar por deporte",
   "filter.allSports": "Todos los deportes",
   "filter.typeLabel": "Tipo de producto",
-  "sport.accessories": "Accesorios",   // not a sport name, so translated (unlike Gym-wear, Crossfit, Running)
 };
 
 const UI = {
@@ -172,20 +171,13 @@ const UI = {
     "menu.open": "Abrir menú",
     "menu.close": "Cerrar menú",
     // gender.men / gender.women left out on purpose: "Men" and "Women" stay in English
+    // Colours (colour.*) and garment types (type.*, typeOne.*) are left out on purpose too:
+    // they stay in English, also inside the descriptions below (decided 2026-12-17)
     "gender.unisex": "Unisex",
-    "colour.black": "Negro", "colour.white": "Blanco", "colour.grey": "Gris",
-    "colour.navy": "Azul marino", "colour.green": "Verde", "colour.black-premium": "Negro premium",
-    "colour.olive": "Verde oliva", "colour.blue": "Azul", "colour.red": "Rojo",
-    "colour.sand": "Arena", "colour.rose": "Rosa", "colour.ice": "Azul hielo",
     "product.colours": "{n} colores",
     "tag.new": "Nuevo",
     "catalogue.empty": "Todavía no hay productos con estos filtros.",
     "filter.allTypes": "Todos los tipos",
-    "type.tee": "Camisetas", "type.tank": "Camisetas de tirantes", "type.hoodie": "Sudaderas", "type.jacket": "Chaquetas",
-    "type.shorts": "Pantalones cortos", "type.joggers": "Joggers", "type.leggings": "Mallas", "type.bra": "Sujetadores deportivos",
-    "typeOne.tee": "Camiseta", "typeOne.hoodie": "Sudadera", "typeOne.joggers": "Joggers", "typeOne.shorts": "Pantalón corto",
-    "typeOne.leggings": "Mallas", "typeOne.tank": "Camiseta de tirantes",
-    "type.croptop": "Crop tops", "typeOne.croptop": "Crop top", "typeOne.bra": "Sujetador deportivo",
 
     "pd.crumb": "Productos",
     "pd.breadcrumb": "Ruta de navegación",
@@ -212,14 +204,14 @@ const UI = {
     "pd.frontView": "Delantera",
     "pd.backView": "Espalda",
     // Descriptions: translated from the English (2026-12-17), which only describes what the photos show
-    "desc.tee": "Camiseta de entrenamiento con manga raglán y corte atlético. Se mueve contigo en cada levantamiento y sigue impecable después.",
-    "desc.hoodie": "Sudadera holgada con capucha completa y bolsillo delantero. Para calentar, para volver a la calma y para el camino a casa.",
+    "desc.tee": "Tee de entrenamiento con manga raglán y corte atlético. Se mueve contigo en cada levantamiento y sigue impecable después.",
+    "desc.hoodie": "Hoodie de corte holgado con capucha y bolsillo delantero. Para calentar, para volver a la calma y para el camino a casa.",
     "desc.joggers": "Joggers entallados con cintura de cordón y puños en el tobillo. Libertad para moverte y una línea limpia por debajo de la rodilla.",
-    "desc.shorts": "Pantalón corto de entrenamiento por encima de la rodilla, con cintura de cordón. Nada se interpone en tus sentadillas ni en tus sprints.",
-    "desc.leggings": "Mallas largas de talle alto con una cintura ancha que no se mueve en cada sentadilla ni en cada zancada.",
-    "desc.tank": "Camiseta de tirantes de entrenamiento que deja los hombros libres. Para las sesiones que suben de temperatura.",
-    "desc.bra": "Sujetador deportivo con espalda nadadora y una banda inferior ancha para dar sujeción al entrenar y al correr.",
-    "desc.croptop": "Camiseta corta de entrenamiento pensada para combinar con mallas y pantalones cortos de talle alto.",
+    "desc.shorts": "Shorts de entrenamiento por encima de la rodilla, con cintura de cordón. Nada se interpone en tus sentadillas ni en tus sprints.",
+    "desc.leggings": "Leggings largos de talle alto con una cintura ancha que no se mueve en cada sentadilla ni en cada zancada.",
+    "desc.tank": "Tank top de entrenamiento que deja los hombros libres. Para las sesiones que suben de temperatura.",
+    "desc.bra": "Sports bra con espalda nadadora y una banda inferior ancha para dar sujeción al entrenar y al correr.",
+    "desc.croptop": "Crop top de entrenamiento pensado para combinar con leggings y shorts de talle alto.",
 
     "cart.label": "Carrito",
     "cart.open": "Abrir carrito, {n} artículos",
